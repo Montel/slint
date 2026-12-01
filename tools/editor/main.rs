@@ -40,6 +40,9 @@ mod windows;
 
 use preview::settings::{Project, TOOL_NAME};
 
+// Wayland compositors look up the window icon through the desktop file named after the app id.
+const XDG_APP_ID: &str = "dev.slint.VisualEditor";
+
 const PRIMARY_PREVIEW_INDEX: usize = 0;
 const RUN_PREVIEW_INDEX: usize = 1;
 
@@ -67,6 +70,8 @@ fn main() -> Result<()> {
     let headless = headless_requested();
     // Set up the Slint backend (installing the macOS unified-title-bar hook)
     select_backend(headless)?;
+
+    slint::set_xdg_app_id(XDG_APP_ID)?;
 
     let editor_ui = preview::ui::create_ui()?;
     editor_ui.on_quit_requested(|| {

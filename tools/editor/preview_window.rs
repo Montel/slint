@@ -85,6 +85,7 @@ pub fn run(placement: Option<Placement>) -> i_slint_editor_preview::Result<()> {
             selector.with_winit_event_loop_builder(builder)
         };
         selector.select()?;
+        slint::set_xdg_app_id(crate::XDG_APP_ID)?;
     }
     i_slint_editor_preview::child_process::run_with_window_setup(async move |window| {
         if headless {
